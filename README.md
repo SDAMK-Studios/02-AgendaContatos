@@ -1,18 +1,5 @@
 # 📇 AgendaContatos
 
-<p align="center">
-  <img src="resources/images/logo_SDAMK _STUDIOS.png" alt="Logo SDAMK Studios" width="320"/>
-</p>
-
-<p align="center">
-  <b>Módulo de Gestão de Contatos com Persistência de Dados</b><br/>
-  <i>Desenvolvido por: SDAMK Studios — IFCE Campus Maranguape</i>
-</p>
-
----
-
-## 📝 Descrição
-
 A **AgendaContatos** é a segunda aplicação integrante do ecossistema do projeto, operando de forma conectada e integrada ao jogo **pokeIF**.
 
 Trata-se de um sistema focado no ecossistema de operações **CRUD** (Criação, Leitura, Atualização e Remoção) com persistência de dados local. A aplicação foi concebida para assegurar que todas as informações registradas permaneçam salvas com total segurança mesmo após o encerramento do programa, respaldada por estratégias de **redundância e tolerância a falhas** desenvolvidas pela equipe.
@@ -52,16 +39,12 @@ A **AgendaContatos** é distribuída de forma integrada à aplicação principal
 A organização do repositório segue uma estrutura padronizada para separar código-fonte, recursos visuais, documentação técnica e materiais de suporte:
 
 ```text
-```text
 PokeIf/
-├── .gitignore             # Arquivos e pastas ignorados pelo Git
-├── LICENSE                # Licença de uso do projeto (MIT License)
-├── README.md              # Documentação principal do repositório
-│
 ├── database/              # Modelagem e scripts de Banco de Dados
 │   ├── DER/               # Diagrama Entidade-Relacionamento (Modelo Conceitual)
 │   ├── DL/                # Diagrama Lógico (Modelo Lógico)
-│   └── scripts/           # Scripts SQL (Criação de tabelas e inserção de dados)
+│   ├── scripts/           # Scripts SQL (Criação de tabelas e inserção de dados)
+│   └── README.md          # Documentação principal do repositório
 │
 ├── docs/                  # Documentação técnica e visual do sistema
 │   ├── diagrams/          # Diagramas explicativos do fluxo do jogo
@@ -70,17 +53,22 @@ PokeIf/
 │   │   ├── mockups/       # Designs de alta fidelidade das telas
 │   │   ├── prototypes/    # Protótipos interativos
 │   │   └── wireframes/    # Esboços e estruturas de tela
-│   └── uml/               # Diagramas UML (Classes, Casos de Uso, Sequência, etc.)
+│   ├── uml/               # Diagramas UML (Classes, Casos de Uso, Sequência, etc.)
+│   └── README.md          # Documentação principal do repositório
 │
 ├── resources/             # Recursos estáticos e visuais da interface
 │   ├── icons/             # Ícones utilizados na UI
-│   └── images/            # Imagens, logos e fotos da equipe
+│   ├── images/            # Imagens, logos e fotos da equipe
+│   └── README.md          # Documentação principal do repositório
 │
 ├── src/                   # Código-fonte da aplicação em Java / JavaFX
 │
-└── support/               # Materiais complementares e de apoio
-    ├── documents/         # Documentos de apoio e especificações
-    ├── references/        # Referências bibliográficas e links úteis
-    ├── tutorials/         # Guias e tutoriais de utilização e execução
-    └── videos/            # Recursos audiovisuais usados no desenvolvimento
-
+├── support/               # Materiais complementares e de apoio
+│   ├── documents/         # Documentos de apoio e especificações
+│   ├── references/        # Referências bibliográficas e links úteis
+│   ├── tutorials/         # Guias e tutoriais de utilização e execução
+│   └── videos/            # Recursos audiovisuais usados no desenvolvimento
+│
+├── .gitignore             # Arquivos e pastas ignorados pelo Git
+├── LICENSE                # Licença de uso do projeto (MIT License)
+├── README.md              # Documentação principal do repositório
