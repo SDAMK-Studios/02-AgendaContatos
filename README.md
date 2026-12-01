@@ -16,13 +16,9 @@ Trata-se de um sistema focado no ecossistema de operações **CRUD** (Criação,
 * **Mecanismo de Pesquisa:** Sistema de consulta rápida com filtro principal por **Nome**, com planejamento para expansão de busca por **Telefone** e **E-mail**.
 * **Persistência Offline & Segurança:** Armazenamento local de dados via **MySQL**, garantindo funcionamento confiável e sem dependência de conexão com a internet.
 
----
-
 ## 📌 Versão do Projeto
 
 * **Versão Atual:** `V0.0.0` *(Fase inicial de estruturação de pastas, padronização de repositórios e documentação teórica)*.
-
----
 
 ## 🚀 Como Executar o Projeto
 
@@ -32,43 +28,47 @@ A **AgendaContatos** é distribuída de forma integrada à aplicação principal
 2. Extraia o conteúdo no diretório de sua preferência.
 3. A aplicação estará **pronta para uso**, armazenada e executável de forma 100% offline no seu aparelho.
 
----
-
 ## 📁 Estrutura do Diretório
 
 A organização do repositório segue uma estrutura padronizada para separar código-fonte, recursos visuais, documentação técnica e materiais de suporte:
 
 ```text
-PokeIf/
-├── database/              # Modelagem e scripts de Banco de Dados
-│   ├── DER/               # Diagrama Entidade-Relacionamento (Modelo Conceitual)
-│   ├── DL/                # Diagrama Lógico (Modelo Lógico)
-│   ├── scripts/           # Scripts SQL (Criação de tabelas e inserção de dados)
-│   └── README.md          # Documentação principal do repositório
+02-AgendaContatos/
+├── database/
+│   ├── DER/
+│   ├── DL/
+│   ├── scripts/
+│   └── README.md
 │
-├── docs/                  # Documentação técnica e visual do sistema
-│   ├── diagrams/          # Diagramas explicativos do fluxo do jogo
-│   ├── presentations/     # Apresentações e slides do projeto
-│   ├── ui-ux/             # Protótipos e design da interface do usuário
-│   │   ├── mockups/       # Designs de alta fidelidade das telas
-│   │   ├── prototypes/    # Protótipos interativos
-│   │   └── wireframes/    # Esboços e estruturas de tela
-│   ├── uml/               # Diagramas UML (Classes, Casos de Uso, Sequência, etc.)
-│   └── README.md          # Documentação principal do repositório
+├── docs/
+│   ├── diagrams/
+│   ├── presentations/
+│   ├── ui-ux/
+│       ├── mockups/
+│           └── README.md
+│       ├── prototypes/
+│           └── README.md
+│       └── wireframes/
+│           └── README.md
+│   ├── uml/
+│   └── README.md
 │
-├── resources/             # Recursos estáticos e visuais da interface
-│   ├── icons/             # Ícones utilizados na UI
-│   ├── images/            # Imagens, logos e fotos da equipe
-│   └── README.md          # Documentação principal do repositório
+├── resources/
+│   ├── icons/
+│   ├── images/
+│       └── logo_SDAMK_STUDIOS.png
+│   └── README.md
 │
-├── src/                   # Código-fonte da aplicação em Java / JavaFX
+├── src/
+│   ├── README.md
 │
-├── support/               # Materiais complementares e de apoio
-│   ├── documents/         # Documentos de apoio e especificações
-│   ├── references/        # Referências bibliográficas e links úteis
-│   ├── tutorials/         # Guias e tutoriais de utilização e execução
-│   └── videos/            # Recursos audiovisuais usados no desenvolvimento
+├── support/
+│   ├── documents/
+│   ├── references/
+│   ├── tutorials/
+│   ├── videos/
+│   └── README.md
 │
-├── .gitignore             # Arquivos e pastas ignorados pelo Git
-├── LICENSE                # Licença de uso do projeto (MIT License)
-├── README.md              # Documentação principal do repositório
+├── .gitignore
+├── LICENSE
+├── README.md
