@@ -18,7 +18,7 @@ Trata-se de um sistema focado no ecossistema de operações **CRUD** (Criação,
 
 ## 📌 Versão do Projeto
 
-* **Versão Atual:** `V0.0.0` *(Fase inicial de estruturação de pastas, padronização de repositórios e documentação teórica)*.
+* **Versão Atual:** `V1.1.0` *(Integracao da Agenda ao banco unico sdamk_db com isolamento por usuario_id)*.
 
 ## 🚀 Como Executar o Projeto
 
