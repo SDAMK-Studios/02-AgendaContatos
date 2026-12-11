@@ -7,21 +7,21 @@ import java.sql.SQLException;	//Representa erros relacionados ao acesso ao banco
 public class Conexao {
 	
 	private static final String URL = "jdbc:mysql://localhost:3306/";
+    private static final String BANCO = "sdamk_db";
+    private static final String PARAMETROS = "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
     private static final String USUARIO = "root";
-    private static final String SENHA = "";
+    private static final String SENHA = "toor";
     
     public Connection getConexao() throws SQLException {
-    	return DriverManager.getConnection(URL, USUARIO, SENHA);
+    	return DriverManager.getConnection(URL + PARAMETROS, USUARIO, SENHA);
     }
     
     public Connection getConexaoAgenda() throws SQLException {
-    	String urlAgenda = URL + "dbAgenda";
-    	
+    	String urlAgenda = URL + BANCO + PARAMETROS;
     	return DriverManager.getConnection(urlAgenda, USUARIO, SENHA);
     }
     
     public boolean testarConexao() {
-    	//Substitui o comando SQL - "SELECT 1;"
         try (Connection conexao = getConexao()) {
             System.out.println("Conexão com MySQL estabelecida!");
             return true;
@@ -34,10 +34,8 @@ public class Conexao {
     }
     
     public void verificarVersao() {
-
         try (Connection conexao = getConexao()) {
             String versao = conexao.getMetaData().getDatabaseProductVersion();
-            //Substitui o comando SQL - "SELECT VERSION();"
             System.out.println("Versão do MySQL: " + versao);
 
         } catch (SQLException e) {

@@ -7,6 +7,7 @@ import java.sql.SQLException;
 
 public class InicializadorBanco {
 
+    private static final String NOME_BANCO = "sdamk_db";
     private final Conexao conexao;
 
 	public InicializadorBanco(Conexao conexao) {
@@ -25,7 +26,7 @@ public class InicializadorBanco {
         try (Connection conn = conexao.getConexao();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, "dbAgenda");
+            stmt.setString(1, NOME_BANCO);
 
             try (ResultSet rs = stmt.executeQuery()) {
                 return rs.next();
@@ -36,7 +37,7 @@ public class InicializadorBanco {
 	public void criarBanco() throws SQLException {
 
 	    String sql = """
-	            CREATE DATABASE IF NOT EXISTS dbAgenda
+	            CREATE DATABASE IF NOT EXISTS sdamk_db
 	            CHARACTER SET utf8mb4
 	            COLLATE utf8mb4_unicode_ci
 	            """;
@@ -45,15 +46,14 @@ public class InicializadorBanco {
 	         PreparedStatement stmt = conn.prepareStatement(sql)) {
 
 	        stmt.executeUpdate();
-
-	        System.out.println("Banco de dados dbAgenda criado com sucesso!");
+	        System.out.println("Banco de dados sdamk_db criado com sucesso!");
 	    }
 	}
 	
 	public boolean prepararBanco(boolean autorizarCriacao) throws SQLException {
 
 	    if (bancoExiste()) {
-	        System.out.println("Banco de dados dbAgenda encontrado!");
+	        System.out.println("Banco de dados sdamk_db encontrado!");
 	        return true;
 	    }
 
@@ -80,7 +80,7 @@ public class InicializadorBanco {
 	    try (Connection conn = conexao.getConexao();
 	         PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-	        stmt.setString(1, "dbAgenda");
+	        stmt.setString(1, NOME_BANCO);
 	        stmt.setString(2, "tbContato");
 
 	        try (ResultSet rs = stmt.executeQuery()) {
@@ -92,11 +92,15 @@ public class InicializadorBanco {
 	public void criarTabela() throws SQLException {
 
 	    String sql = """
-	            CREATE TABLE IF NOT EXISTS dbAgenda.tbContato (
+	            CREATE TABLE IF NOT EXISTS sdamk_db.tbContato (
 	                id INT AUTO_INCREMENT PRIMARY KEY,
+	                usuario_id INT NOT NULL DEFAULT 1,
 	                nome VARCHAR(100) NOT NULL,
-	                cel VARCHAR(20),
-	                email VARCHAR(100)
+	                cel VARCHAR(30),
+	                email VARCHAR(120),
+	                CONSTRAINT fk_contato_usuario
+	                    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+	                    ON DELETE CASCADE
 	            )
 	            """;
 
@@ -104,7 +108,7 @@ public class InicializadorBanco {
 	         PreparedStatement stmt = conn.prepareStatement(sql)) {
 
 	        stmt.executeUpdate();
-	        System.out.println("Tabela tbContato criada(!");
+	        System.out.println("Tabela tbContato criada!");
 	    }
 	}
 	
