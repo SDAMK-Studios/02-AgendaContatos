@@ -1,0 +1,492 @@
+/* ============================================================================
+ * SDAMK Studios V2 - Folha de Estilo Base (Estrutura Compartilhada)
+ * As cores especificas sao injetadas pelos 5 arquivos tema-*.css
+ * ============================================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "System", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -cor-fundo;
+    -fx-text-fill: -cor-texto;
+}
+
+/* --- Containers Principais --- */
+.app-root,
+.login-root,
+.menu-root,
+.agenda-root {
+    -fx-background-color: -cor-fundo;
+}
+
+/* --- Cards e Superficies --- */
+.card,
+.login-card,
+.menu-card,
+.modal-card {
+    -fx-background-color: -cor-card;
+    -fx-background-radius: 18px;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1.2px;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.32), 26, 0.12, 0, 10);
+}
+
+.menu-card {
+    -fx-cursor: hand;
+    -fx-padding: 22px;
+}
+
+.menu-card:hover {
+    -fx-background-color: -cor-superficie-hover;
+    -fx-border-color: -cor-primaria;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.42), 30, 0.18, 0, 12);
+}
+
+.settings-section {
+    -fx-background-color: -cor-superficie;
+    -fx-background-radius: 14px;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-padding: 16px;
+}
+
+/* --- Cards de Selecao de Tema --- */
+.theme-card {
+    -fx-background-color: -cor-superficie;
+    -fx-background-radius: 12px;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-padding: 10px 12px;
+    -fx-cursor: hand;
+}
+
+.theme-card:hover {
+    -fx-background-color: -cor-superficie-hover;
+    -fx-border-color: -cor-primaria;
+}
+
+.theme-card-selected {
+    -fx-background-color: -cor-superficie-hover;
+    -fx-border-color: -cor-acento;
+    -fx-border-width: 2.2px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 12, 0.15, 0, 4);
+}
+
+/* --- Barras de Topo e Rodape --- */
+.header-bar,
+.top-bar {
+    -fx-background-color: -cor-header;
+    -fx-border-color: transparent transparent -cor-borda transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 14px 22px;
+}
+
+.footer-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 20px;
+}
+
+/* --- Tipografia e Badges --- */
+.label {
+    -fx-text-fill: -cor-texto;
+}
+
+.title-main {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-texto;
+}
+
+.title-section {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-texto;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -cor-texto-secundario;
+}
+
+.label-field {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-texto-secundario;
+}
+
+.label-muted {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -cor-texto-suave;
+}
+
+.badge-accent {
+    -fx-background-color: -cor-acento-suave;
+    -fx-text-fill: -cor-acento;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20px;
+    -fx-border-color: -cor-acento;
+    -fx-border-radius: 20px;
+    -fx-border-width: 1px;
+    -fx-padding: 3px 10px;
+}
+
+.badge-status {
+    -fx-background-color: -cor-superficie;
+    -fx-text-fill: -cor-texto-secundario;
+    -fx-font-size: 11px;
+    -fx-background-radius: 20px;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 20px;
+    -fx-padding: 4px 10px;
+}
+
+/* --- Mensagens de Feedback --- */
+.mensagem-erro {
+    -fx-text-fill: -cor-erro;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.mensagem-sucesso {
+    -fx-text-fill: -cor-sucesso;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.mensagem-info {
+    -fx-text-fill: -cor-acento;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* --- Campos de Entrada --- */
+.text-field,
+.password-field,
+.text-area,
+.combo-box-base {
+    -fx-background-color: -cor-input-fundo;
+    -fx-text-fill: -cor-texto;
+    -fx-prompt-text-fill: -cor-texto-suave;
+    -fx-background-radius: 10px;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1.2px;
+    -fx-border-radius: 10px;
+    -fx-padding: 9px 13px;
+    -fx-font-size: 13.5px;
+    -fx-highlight-fill: -cor-primaria;
+    -fx-highlight-text-fill: -cor-btn-primario-texto;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box-base:focused {
+    -fx-background-color: -cor-input-foco;
+    -fx-border-color: -cor-primaria;
+    -fx-border-width: 1.6px;
+}
+
+.text-area .content {
+    -fx-background-color: -cor-input-fundo;
+    -fx-background-radius: 8px;
+}
+
+/* --- Botoes --- */
+.button {
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-padding: 9px 18px;
+}
+
+.button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.btn-primary {
+    -fx-background-color: -cor-primaria;
+    -fx-text-fill: -cor-btn-primario-texto;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 20px;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -cor-primaria-hover;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: -cor-primaria-press;
+}
+
+.btn-secondary {
+    -fx-background-color: -cor-superficie;
+    -fx-text-fill: -cor-texto;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1.2px;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -cor-superficie-hover;
+    -fx-border-color: -cor-primaria;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -cor-texto-secundario;
+    -fx-border-color: transparent;
+    -fx-padding: 7px 12px;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: -cor-superficie-hover;
+    -fx-text-fill: -cor-texto;
+}
+
+.btn-icon {
+    -fx-background-color: -cor-superficie;
+    -fx-text-fill: -cor-texto;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 7px 11px;
+}
+
+.btn-icon:hover {
+    -fx-background-color: -cor-superficie-hover;
+    -fx-border-color: -cor-primaria;
+}
+
+.btn-danger {
+    -fx-background-color: -cor-erro-suave;
+    -fx-text-fill: -cor-erro;
+    -fx-border-color: -cor-erro;
+    -fx-border-width: 1.2px;
+}
+
+.btn-danger:hover {
+    -fx-background-color: -cor-erro;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-google {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1F2937;
+    -fx-border-color: #D1D5DB;
+    -fx-border-width: 1.2px;
+    -fx-padding: 10px 18px;
+}
+
+.btn-google:hover {
+    -fx-background-color: #F3F4F6;
+    -fx-border-color: -cor-primaria;
+}
+
+.btn-link,
+.hyperlink {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -cor-link;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-padding: 2px 4px;
+    -fx-cursor: hand;
+    -fx-underline: false;
+}
+
+.btn-link:hover,
+.hyperlink:hover {
+    -fx-underline: true;
+    -fx-text-fill: -cor-acento;
+}
+
+/* --- Toggle e CheckBox (Silenciar Sons) --- */
+.toggle-button {
+    -fx-background-color: -cor-superficie;
+    -fx-text-fill: -cor-texto;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1.2px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.toggle-button:selected {
+    -fx-background-color: -cor-erro-suave;
+    -fx-text-fill: -cor-erro;
+    -fx-border-color: -cor-erro;
+}
+
+.check-box {
+    -fx-text-fill: -cor-texto;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: -cor-input-fundo;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -cor-primaria;
+    -fx-border-color: -cor-primaria;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -cor-btn-primario-texto;
+}
+
+/* --- Slider de Volume --- */
+.slider .track {
+    -fx-background-color: -cor-borda;
+    -fx-background-radius: 6px;
+    -fx-pref-height: 6px;
+}
+
+.slider .thumb {
+    -fx-background-color: -cor-acento;
+    -fx-background-radius: 12px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 6, 0.2, 0, 2);
+}
+
+.slider .thumb:hover {
+    -fx-background-color: -cor-primaria-hover;
+}
+
+/* --- Separadores --- */
+.separator .line {
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 0.7px 0 0 0;
+}
+
+/* --- Avatar Circular --- */
+.avatar-ring {
+    -fx-background-color: -cor-superficie;
+    -fx-background-radius: 999px;
+    -fx-border-color: -cor-acento;
+    -fx-border-width: 2.2px;
+    -fx-border-radius: 999px;
+}
+
+/* --- Tabelas (Pronto para a Agenda de Contatos V2) --- */
+.table-view {
+    -fx-background-color: -cor-card;
+    -fx-background-radius: 14px;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 14px;
+    -fx-padding: 4px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -cor-superficie;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -cor-borda transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -cor-texto-secundario;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8px;
+}
+
+.table-row-cell {
+    -fx-background-color: -cor-card;
+    -fx-border-color: transparent transparent -cor-borda-suave transparent;
+    -fx-cell-size: 40px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -cor-tabela-zebra;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -cor-superficie-hover;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -cor-primaria;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -cor-btn-primario-texto;
+}
+
+.table-cell {
+    -fx-text-fill: -cor-texto;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10px;
+}
+
+/* --- ScrollPane e ScrollBar --- */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -cor-borda;
+    -fx-background-radius: 8px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -cor-primaria;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* --- Dialogs / Alerts --- */
+.dialog-pane {
+    -fx-background-color: -cor-card;
+    -fx-border-color: -cor-borda;
+    -fx-border-width: 1.2px;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -cor-header;
+}
+
+.dialog-pane .content.label,
+.dialog-pane .header-panel .label {
+    -fx-text-fill: -cor-texto;
+}
