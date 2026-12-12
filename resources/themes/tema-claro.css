@@ -1,0 +1,57 @@
+/* ============================================================================
+ * TEMA 2: CLARO (Branco Puro, Cinza Gelo e Roxo SDAMK Suave)
+ * ============================================================================ */
+
+.root {
+    -cor-fundo: #F2F5FA;
+    -cor-header: #FFFFFF;
+    -cor-card: #FFFFFF;
+    -cor-superficie: #F7F9FC;
+    -cor-superficie-hover: #EEF2FA;
+    -cor-tabela-zebra: #F9FAFD;
+
+    -cor-input-fundo: #F8FAFC;
+    -cor-input-foco: #FFFFFF;
+
+    -cor-borda: #D6DFEC;
+    -cor-borda-suave: #E9EFF7;
+
+    -cor-primaria: #6D28D9;
+    -cor-primaria-hover: #7C3AED;
+    -cor-primaria-press: #5B21B6;
+    -cor-btn-primario-texto: #FFFFFF;
+
+    -cor-acento: #D97706;
+    -cor-acento-suave: rgba(217, 119, 6, 0.12);
+    -cor-link: #6D28D9;
+
+    -cor-texto: #1E293B;
+    -cor-texto-secundario: #475569;
+    -cor-texto-suave: #7B8BA3;
+
+    -cor-sucesso: #059669;
+    -cor-erro: #DC2626;
+    -cor-erro-suave: rgba(220, 38, 38, 0.10);
+}
+
+.app-root,
+.login-root,
+.menu-root,
+.agenda-root {
+    -fx-background-color: linear-gradient(to bottom right, #F5F7FB, #E8EEF8, #F2F4FB);
+}
+
+.card,
+.login-card,
+.menu-card,
+.modal-card {
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 22, 0.08, 0, 8);
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #6D28D9, #7C3AED);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #7C3AED, #8B5CF6);
+}

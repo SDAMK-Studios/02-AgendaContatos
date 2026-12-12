@@ -1,0 +1,50 @@
+/* ============================================================================
+ * TEMA 3: ESCURO (Grafite / Preto Fosco Moderno)
+ * ============================================================================ */
+
+.root {
+    -cor-fundo: #0E1015;
+    -cor-header: #151821;
+    -cor-card: #181C26;
+    -cor-superficie: #202533;
+    -cor-superficie-hover: #2A3142;
+    -cor-tabela-zebra: #1D222E;
+
+    -cor-input-fundo: #12151D;
+    -cor-input-foco: #171B26;
+
+    -cor-borda: #30384B;
+    -cor-borda-suave: #242A38;
+
+    -cor-primaria: #6366F1;
+    -cor-primaria-hover: #818CF8;
+    -cor-primaria-press: #4F46E5;
+    -cor-btn-primario-texto: #FFFFFF;
+
+    -cor-acento: #38BDF8;
+    -cor-acento-suave: rgba(56, 189, 248, 0.14);
+    -cor-link: #93C5FD;
+
+    -cor-texto: #F1F5F9;
+    -cor-texto-secundario: #CBD5E1;
+    -cor-texto-suave: #8896AB;
+
+    -cor-sucesso: #34D399;
+    -cor-erro: #F87171;
+    -cor-erro-suave: rgba(248, 113, 113, 0.15);
+}
+
+.app-root,
+.login-root,
+.menu-root,
+.agenda-root {
+    -fx-background-color: linear-gradient(to bottom right, #0B0D12, #141821, #10131B);
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #4F46E5, #6366F1);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #6366F1, #818CF8);
+}

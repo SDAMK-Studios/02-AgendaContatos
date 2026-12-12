@@ -1,0 +1,51 @@
+/* ============================================================================
+ * TEMA 5: MAGMA (Tons Quentes Amarelados, Ambar e Laranja-Dourado)
+ * ============================================================================ */
+
+.root {
+    -cor-fundo: #1B1109;
+    -cor-header: #26170C;
+    -cor-card: #2A190D;
+    -cor-superficie: #382111;
+    -cor-superficie-hover: #492B16;
+    -cor-tabela-zebra: #311D0F;
+
+    -cor-input-fundo: #1F120A;
+    -cor-input-foco: #2A180D;
+
+    -cor-borda: #78421A;
+    -cor-borda-suave: #4C2A12;
+
+    -cor-primaria: #F59E0B;
+    -cor-primaria-hover: #FBBF24;
+    -cor-primaria-press: #D97706;
+    -cor-btn-primario-texto: #1B1109;
+
+    -cor-acento: #FDE047;
+    -cor-acento-suave: rgba(253, 224, 71, 0.16);
+    -cor-link: #FCD34D;
+
+    -cor-texto: #FFF8EB;
+    -cor-texto-secundario: #EDD3B2;
+    -cor-texto-suave: #B9926A;
+
+    -cor-sucesso: #4ADE80;
+    -cor-erro: #FF6B6B;
+    -cor-erro-suave: rgba(255, 107, 107, 0.18);
+}
+
+.app-root,
+.login-root,
+.menu-root,
+.agenda-root {
+    -fx-background-color: linear-gradient(to bottom right, #180E07, #2E180A, #3D1F0B);
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #EA580C, #F59E0B, #FACC15);
+    -fx-text-fill: #1A0F07;
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #F97316, #FBBF24, #FDE047);
+}
