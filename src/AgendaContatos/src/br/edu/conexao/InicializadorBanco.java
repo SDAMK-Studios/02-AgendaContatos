@@ -4,10 +4,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class InicializadorBanco {
 
-    private static final String NOME_BANCO = "sdamk_db";
     private final Conexao conexao;
 
     public InicializadorBanco(Conexao conexao) {
@@ -16,35 +16,39 @@ public class InicializadorBanco {
     }
 
     public boolean bancoExiste() throws SQLException {
-        String sql = """
-                SELECT SCHEMA_NAME
-                FROM INFORMATION_SCHEMA.SCHEMATA
-                WHERE SCHEMA_NAME = ?
-                """;
-
-        try (Connection conn = conexao.getConexao();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, NOME_BANCO);
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next();
+        try (Connection conn = conexao.getConexaoAgenda()) {
+            return conn != null && !conn.isClosed();
+        } catch (SQLException e) {
+            if (Conexao.isUsandoNuvem()) {
+                throw e;
+            }
+            String sql = """
+                    SELECT SCHEMA_NAME
+                    FROM INFORMATION_SCHEMA.SCHEMATA
+                    WHERE SCHEMA_NAME = ?
+                    """;
+            try (Connection conn = conexao.getConexao();
+                 PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setString(1, Conexao.getNomeBancoAtivo());
+                try (ResultSet rs = stmt.executeQuery()) {
+                    return rs.next();
+                }
             }
         }
     }
 
     public void criarBanco() throws SQLException {
-        String sql = """
-                CREATE DATABASE IF NOT EXISTS sdamk_db
-                CHARACTER SET utf8mb4
-                COLLATE utf8mb4_unicode_ci
-                """;
+        if (Conexao.isUsandoNuvem()) {
+            return;
+        }
+        String nomeBanco = Conexao.getNomeBancoAtivo();
+        String sql = "CREATE DATABASE IF NOT EXISTS `" + nomeBanco + "` "
+                + "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
 
         try (Connection conn = conexao.getConexao();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.executeUpdate();
-            System.out.println("Banco de dados sdamk_db criado com sucesso!");
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate(sql);
+            System.out.println("Banco de dados " + nomeBanco + " criado com sucesso!");
         }
     }
 
@@ -63,17 +67,14 @@ public class InicializadorBanco {
         String sql = """
                 SELECT TABLE_NAME
                 FROM INFORMATION_SCHEMA.TABLES
-                WHERE TABLE_SCHEMA = ?
+                WHERE TABLE_SCHEMA = DATABASE()
                   AND TABLE_NAME = ?
                   AND TABLE_TYPE = 'BASE TABLE'
                 """;
 
-        try (Connection conn = conexao.getConexao();
+        try (Connection conn = conexao.getConexaoAgenda();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, NOME_BANCO);
-            stmt.setString(2, "tbContato");
-
+            stmt.setString(1, "tbContato");
             try (ResultSet rs = stmt.executeQuery()) {
                 return rs.next();
             }
@@ -81,8 +82,34 @@ public class InicializadorBanco {
     }
 
     public void criarTabela() throws SQLException {
-        String sql = """
-                CREATE TABLE IF NOT EXISTS sdamk_db.tbContato (
+        String sqlUsuarios = """
+                CREATE TABLE IF NOT EXISTS usuarios (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    login VARCHAR(50) NOT NULL UNIQUE,
+                    senha_hash VARCHAR(255) NULL,
+                    nome VARCHAR(100) NOT NULL,
+                    nome_exibicao VARCHAR(100) NULL,
+                    email VARCHAR(150) NULL,
+                    perfil VARCHAR(30) DEFAULT 'JOGADOR',
+                    foto_perfil MEDIUMBLOB NULL,
+                    tema_preferido VARCHAR(20) NOT NULL DEFAULT 'SDAMK',
+                    sons_ativos BOOLEAN NOT NULL DEFAULT TRUE,
+                    volume_sons DOUBLE NOT NULL DEFAULT 0.75,
+                    google_id VARCHAR(100) NULL,
+                    codigo_recuperacao VARCHAR(10) NULL,
+                    expiracao_codigo DATETIME NULL,
+                    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                """;
+
+        String sqlAdmin = """
+                INSERT IGNORE INTO usuarios (id, login, senha_hash, nome, nome_exibicao, email, perfil)
+                VALUES (1, 'admin', '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4',
+                        'Administrador', 'Administrador', 'admin@sdamk.com', 'ADMIN')
+                """;
+
+        String sqlContatos = """
+                CREATE TABLE IF NOT EXISTS tbContato (
                     id INT AUTO_INCREMENT PRIMARY KEY,
                     usuario_id INT NOT NULL DEFAULT 1,
                     nome VARCHAR(100) NOT NULL,
@@ -95,11 +122,12 @@ public class InicializadorBanco {
                 )
                 """;
 
-        try (Connection conn = conexao.getConexao();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.executeUpdate();
-            System.out.println("Tabela tbContato criada!");
+        try (Connection conn = conexao.getConexaoAgenda();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate(sqlUsuarios);
+            stmt.executeUpdate(sqlAdmin);
+            stmt.executeUpdate(sqlContatos);
+            System.out.println("Tabela tbContato verificada/criada no banco " + conn.getCatalog() + "!");
         }
     }
 
@@ -107,22 +135,18 @@ public class InicializadorBanco {
         String sqlCheck = """
                 SELECT COLUMN_NAME
                 FROM INFORMATION_SCHEMA.COLUMNS
-                WHERE TABLE_SCHEMA = ?
+                WHERE TABLE_SCHEMA = DATABASE()
                   AND TABLE_NAME = 'tbContato'
                   AND COLUMN_NAME = 'idade'
                 """;
 
-        try (Connection conn = conexao.getConexao();
-             PreparedStatement stmt = conn.prepareStatement(sqlCheck)) {
-
-            stmt.setString(1, NOME_BANCO);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (!rs.next()) {
-                    try (PreparedStatement alter = conn.prepareStatement(
-                            "ALTER TABLE sdamk_db.tbContato ADD COLUMN idade INT NULL AFTER nome")) {
-                        alter.executeUpdate();
-                        System.out.println("Coluna idade adicionada na tabela tbContato!");
-                    }
+        try (Connection conn = conexao.getConexaoAgenda();
+             PreparedStatement stmt = conn.prepareStatement(sqlCheck);
+             ResultSet rs = stmt.executeQuery()) {
+            if (!rs.next()) {
+                try (Statement alter = conn.createStatement()) {
+                    alter.executeUpdate("ALTER TABLE tbContato ADD COLUMN idade INT NULL AFTER nome");
+                    System.out.println("Coluna idade adicionada na tabela tbContato!");
                 }
             }
         }

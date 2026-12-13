@@ -548,7 +548,7 @@ public class AgendaFXApp extends Application {
 
     private Alert criarAlertaEstilizado(Alert.AlertType tipo, String titulo, String conteudo) {
         Alert alert = new Alert(tipo);
-        alert.initOwner(primaryStage);
+        if (primaryStage != null && primaryStage.getScene() != null) { alert.initOwner(primaryStage); }
         alert.setTitle(titulo);
         alert.setHeaderText(null);
         alert.setContentText(conteudo);
